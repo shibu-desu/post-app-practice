@@ -32,6 +32,32 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **データ**: `users` 1—* `posts` *—1 `categories`。ファクトリーは `UserFactory` のみ（Post / Category には無い）。
 - **シーダー**（`DatabaseSeeder`）はカテゴリ 3 件と検証用アカウント 2 人（`usera@example.com` / `userb@example.com`、パスワードはどちらも `password`）、投稿各 2 件を入れる。検証用アカウントのメールとパスワードは変更しないこと（教材が前提にしている）。
 
+## 仕様
+
+現在の動作。機能を追加・変更するときもこの前提を維持する。
+
+- **既存機能（一覧・編集・削除）**: 今ある動きを壊さない。
+- **バリデーションメッセージ**: 入力エラーのメッセージはすべて日本語で表示する。新しいフォームを追加するときも同じルールに従う。
+
+## 実装フロー
+
+機能を追加・変更するときは次の手順を守る。
+
+1. 実装する
+2. テストを書く（`tests/Feature/` または `tests/Unit/`）
+3. `./vendor/bin/sail test` で全テストを実行し、すべて通るまで修正する
+4. 通ったら結果（テスト件数・実行時間）をチャットで報告する
+
+`php artisan test` は Sail 環境では使わない。必ず `./vendor/bin/sail test` を使う。
+
+## PR の書き方
+
+PR 本文に次のセクションを必ず設ける。
+
+- **変更内容**: 何を変えたか（箇条書き）
+- **受け入れ条件と照合**: 受け入れ条件を列挙し、各条件が満たされているかをテスト結果と照らし合わせて記述する
+- **テスト結果**: `./vendor/bin/sail test` の出力（件数・OK/FAIL）を貼る
+
 ## ドキュメント用フォルダ
 
 - `docs/13-x/`: 学習者が Tutorial 13 の各章で作る設計書（Markdown と draw.io）。
