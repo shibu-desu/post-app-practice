@@ -81,3 +81,22 @@ cp .env.example .env
 ```
 
 このリポジトリは Tutorial 14 でも使います。
+
+## 設計のメモ
+
+### リプライ機能
+
+**作らないと決めたもの**
+- リプライの編集（作ったのは投稿と削除のみ）
+- リプライへのリプライ（入れ子なし、1階層まで）
+
+**選ばなかった作り方**
+- `PostController` に混ぜず `ReplyController` を新設した
+- 認可は `PostPolicy` を流用せず `ReplyPolicy` を別に作った
+
+**知らずに変えると壊れる決めごと**
+- `replies.post_id` と `replies.user_id` は `ON DELETE CASCADE`。投稿またはユーザーを消すとリプライも消える
+- `ReplyPolicy` は命名規約で `Reply` モデルに自動検出される（`AuthServiceProvider` に登録なし）。モデル名かポリシー名を変えると認可が消える
+
+**設計書のありか**
+- `docs/reply.md`
