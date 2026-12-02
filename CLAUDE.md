@@ -14,15 +14,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ./vendor/bin/sail up -d                       # 起動
 ./vendor/bin/sail down                        # 停止
 ./vendor/bin/sail artisan migrate:fresh --seed  # DB を作り直して練習用データを入れる
-./vendor/bin/sail artisan test                # 全テスト
-./vendor/bin/sail artisan test --filter=テスト名  # 1 件だけ実行
-./vendor/bin/sail artisan test tests/Feature/ExampleTest.php
 ./vendor/bin/sail pint                        # コード整形（Laravel Pint）
 ./vendor/bin/sail npm run dev                 # Vite
 ```
-
-- テストは MySQL の `testing` データベースを使う（`phpunit.xml`。Sail の MySQL コンテナ初回起動時に自動で作られる）。SQLite ではない。
-- 初回起動直後の `migrate` で「Connection refused」が出たら、MySQL の起動待ち。少し待って再実行する。
 
 ## アーキテクチャ
 
@@ -39,16 +33,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **既存機能（一覧・編集・削除）**: 今ある動きを壊さない。
 - **バリデーションメッセージ**: 入力エラーのメッセージはすべて日本語で表示する。新しいフォームを追加するときも同じルールに従う。
 
-## 実装フロー
-
-機能を追加・変更するときは次の手順を守る。
-
-1. 実装する
-2. テストを書く（`tests/Feature/` または `tests/Unit/`）
-3. `./vendor/bin/sail test` で全テストを実行し、すべて通るまで修正する
-4. 通ったら結果（テスト件数・実行時間）をチャットで報告する
-
-`php artisan test` は Sail 環境では使わない。必ず `./vendor/bin/sail test` を使う。
 
 ## PR の書き方
 
@@ -56,7 +40,7 @@ PR 本文に次のセクションを必ず設ける。
 
 - **変更内容**: 何を変えたか（箇条書き）
 - **受け入れ条件と照合**: 受け入れ条件を列挙し、各条件が満たされているかをテスト結果と照らし合わせて記述する
-- **テスト結果**: `./vendor/bin/sail test` の出力（件数・OK/FAIL）を貼る
+- **テスト結果**: `./vendor/bin/sail test` の出力（件数・OK/FAIL）を貼る（詳細は `.claude/rules/testing.md`）
 
 ## ドキュメント用フォルダ
 
