@@ -1,6 +1,11 @@
 {
   "permissions": {
+    "allow": [
+      "Bash(./vendor/bin/sail test*)",
+      "Bash(./vendor/bin/sail artisan test*)"
+    ],
     "deny": [
+      "Bash(git push*)",
       "Read(./.env)",
       "Read(./.env.local)"
     ]
