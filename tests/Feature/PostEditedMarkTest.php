@@ -79,8 +79,8 @@ class PostEditedMarkTest extends TestCase
         $response = $this->actingAs($user)->get(route('posts.index'));
         $response->assertOk();
         $response->assertSeeText('編集済み');
-        // 編集済みバッジは1件分だけ出ているか（件数は HTML 解析で確認）
-        $this->assertEquals(1, substr_count($response->getContent(), 'edited-badge'));
+        // 編集済みバッジは1件分だけ出ているか（span タグで数える。CSS の .edited-badge は除外）
+        $this->assertEquals(1, substr_count($response->getContent(), '<span class="edited-badge">'));
     }
 
     // ── 正常系（編集操作後に表示される） ────────────────────────────
@@ -95,7 +95,7 @@ class PostEditedMarkTest extends TestCase
         $this->travel(1)->seconds();
 
         $this->actingAs($user)
-            ->patch(route('posts.update', $post), [
+            ->put(route('posts.update', $post), [
                 'title' => '更新後タイトル',
                 'content' => '更新後本文',
                 'category_id' => $post->category_id,
