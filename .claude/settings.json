@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "./vendor/bin/sail test",
+            "command": "test -x vendor/bin/sail || exit 0; ./vendor/bin/sail artisan test >&2 || exit 2",
             "blocking": true
           }
         ]
