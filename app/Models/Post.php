@@ -32,4 +32,10 @@ class Post extends Model
     {
         return $this->hasMany(Reply::class);
     }
+
+    // updated_at が created_at より後なら編集済みと判定する
+    public function isEdited(): bool
+    {
+        return $this->updated_at->gt($this->created_at);
+    }
 }
