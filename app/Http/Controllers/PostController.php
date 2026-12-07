@@ -15,6 +15,7 @@ class PostController extends Controller
         return view('posts.show', compact('post'));
     }
 
+    // 全投稿を新着順で取得してタイムラインを表示する
     public function index()
     {
         $posts = Post::with(['user', 'category'])->latest()->get();
@@ -48,6 +49,7 @@ class PostController extends Controller
         return redirect()->route('posts.index');
     }
 
+    // 投稿を削除して認可チェック後にタイムラインへリダイレクトする
     public function destroy(Post $post)
     {
         $this->authorize('delete', $post);
