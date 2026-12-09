@@ -103,6 +103,10 @@
                             <p class="post-text">{{ $post->content }}</p>
                             <div class="post-actions">
                                 <a href="{{ route('posts.show', $post) }}">開く</a>
+                                <form action="{{ route('likes.store', $post) }}" method="POST" style="display: inline;">
+                                    @csrf
+                                    <button type="submit">♥ {{ $post->likes->count() }}</button>
+                                </form>
                                 @can('update', $post)
                                     <a href="{{ route('posts.edit', $post) }}">編集</a>
                                 @endcan

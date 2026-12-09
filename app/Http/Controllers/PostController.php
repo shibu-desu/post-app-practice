@@ -18,7 +18,7 @@ class PostController extends Controller
     // 全投稿を新着順で取得してタイムラインを表示する
     public function index()
     {
-        $posts = Post::with(['user', 'category'])->latest()->get();
+        $posts = Post::with(['user', 'category', 'likes'])->latest()->get();
 
         return view('posts.index', compact('posts'));
     }
